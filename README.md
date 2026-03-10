@@ -82,9 +82,10 @@ Roles: Admin, SuperAdmin, and User
 
 Mechanism: Admin routes are strictly protected via auth_token JWT cookies
 
-📝 Development Notes
+# 📝 Development Notes
 Product Media: Images are stored locally in api/static/uploads/products/.
 
 Git Hygiene: Do not commit static/uploads/ content or .env files to the repository.
+
 
 Developed with a focus on scalability and high-fidelity performance.
