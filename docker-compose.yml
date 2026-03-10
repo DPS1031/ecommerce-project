@@ -1,0 +1,47 @@
+name: my-ecommerce
+services:
+  postgres:
+    image: postgres:18
+    container_name: ecommerce-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ecommerce
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  flyway:
+    image: flyway/flyway
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./db/migrations:/flyway/sql
+    command: -url=jdbc:postgresql://postgres:5432/ecommerce -user=postgres -password=postgres migrate 
+  #profiles:
+  #  - migrate
+
+  api:
+    build: . 
+    container_name: ecommerce-api
+    ports:
+    - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/ecommerce
+      - JWT_SECRET=tu_secreto_super_seguro
+    volumes:
+      - .:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      flyway:
+        condition: service_completed_successfully
+volumes:
+  postgres_data:

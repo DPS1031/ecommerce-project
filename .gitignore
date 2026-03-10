@@ -1,0 +1,47 @@
+# ==============================
+# Entorno Virtual y Dependencias
+# ==============================
+venv/
+.venv/
+env/
+node_modules/
+npm-debug.log
+dist/
+out/
+
+# ==============================
+# Python y FastAPI
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# Variables de Entorno y Secretos
+# ==============================
+.env
+*.env
+
+# ==============================
+# Base de Datos local / IDEs
+# ==============================
+*.db
+*.sqlite3
+.vscode/
+.idea/
+ecommerce-local.session.sql
+
+# ==============================
+# Archivos de carga (Uploads)
+# ==============================
+static/uploads/products/*
+!static/uploads/products/.gitkeep
+
+# ==============================
+# Docker y Logs
+# ==============================
+*.log
+.docker/
