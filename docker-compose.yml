@@ -10,7 +10,8 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql
+      # CAMBIO AQUÍ: Quitamos el "/data" del final en la ruta del contenedor
+      - postgres_data:/var/lib/postgresql 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -25,23 +26,41 @@ services:
     volumes:
       - ./db/migrations:/flyway/sql
     command: -url=jdbc:postgresql://postgres:5432/ecommerce -user=postgres -password=postgres migrate 
-  #profiles:
-  #  - migrate
 
   api:
-    build: . 
+    build: 
+      context: ./api   # <--- CAMBIO CLAVE: Docker entra a la carpeta /api para buscar su Dockerfile
     container_name: ecommerce-api
     ports:
-    - "8000:8000"
+      - "8000:8000"
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/ecommerce
       - JWT_SECRET=tu_secreto_super_seguro
-    volumes:
-      - .:/app
     depends_on:
       postgres:
         condition: service_healthy
-      flyway:
-        condition: service_completed_successfully
+
+  admin:
+    build: 
+      context: ./ui   # <--- Usa el Dockerfile que está en la raíz de /ui
+      args:
+        - PROJECT_NAME=admin
+    container_name: ecommerce-admin
+    ports:
+      - "4201:80"
+    depends_on:
+      - api
+
+  client:
+    build: 
+      context: ./ui   # <--- Usa el mismo Dockerfile que está en la raíz de /ui
+      args:
+        - PROJECT_NAME=client
+    container_name: ecommerce-client
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+
 volumes:
   postgres_data:

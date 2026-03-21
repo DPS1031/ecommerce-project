@@ -1,0 +1,35 @@
+<header class="bg-white shadow-2xl border-b border-gray-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div
+          class="flex items-center justify-center cursor-pointer hover:scale-110 w-10 h-10 bg-blue-600 hover:bg-blue-700 rounded-lg ease-in-out transition-all duration-250">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="w-6 h-6 text-white">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl text-gray-900">Panel de Administración</h1>
+          <p class="text-sm text-gray-500">Gestión de productos</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button (click)="backToStore()"
+          class="px-4 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 cursor-pointer hover:scale-110 rounded-lg transition-all ease-in-out duration-250">Ver
+          tienda</button>
+        <button (click)="backToStore()"
+          class="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 cursor-pointer hover:bg-red-100 hover:scale-110 ease-in-out rounded-lg transition-all duration-250"><svg
+            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" x2="9" y1="12" y2="12"></line>
+          </svg>Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</header>
