@@ -29,6 +29,8 @@ A comprehensive, production-ready e-commerce platform featuring a robust **FastA
 
 ## 📂 Project Structure
 
+```
+
 ECOMMERCE-PROJECT/
 ├── api/            # FastAPI Source Code (Controllers, Models, Routes)
 ├── db/             # Database config, Flyway scripts & SQL Migrations
@@ -36,6 +38,8 @@ ECOMMERCE-PROJECT/
 │   ├── admin/      # Admin Management Portal
 │   └── client/     # Public Storefront
 └── static/         # Local asset storage (Products, Uploads)
+
+```
 
 🛠️ Local Setup & Installation
 📋 Prerequisites
@@ -82,9 +86,10 @@ Roles: Admin, SuperAdmin, and User
 
 Mechanism: Admin routes are strictly protected via auth_token JWT cookies
 
-📝 Development Notes
+# 📝 Development Notes
 Product Media: Images are stored locally in api/static/uploads/products/.
 
-Git Hygiene: Do not commit static/uploads/ content or .env files to the repository.
 
 Developed with a focus on scalability and high-fidelity performance.
+
+
