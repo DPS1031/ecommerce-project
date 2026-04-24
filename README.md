@@ -16,13 +16,16 @@ A production-ready, full-stack e-commerce platform built from a **Figma prototyp
 ## 📸 Screenshots
 
 ### 🛍️ Public Storefront — Product Catalog with Filters
-![Client Store](./screenshots/client.png)
+<img width="1316" height="904" alt="image" src="https://github.com/user-attachments/assets/47b65859-93bf-42e5-888e-8ec8ca780e12" />
+
 
 ### 🔐 Admin Panel — Login
-![Admin Login](./screenshots/admin-login.png)
+<img width="1316" height="907" alt="image" src="https://github.com/user-attachments/assets/1b91eb25-6d9c-4b07-934e-4c85d8ac3f14" />
+
 
 ### 📊 Admin Panel — Product Management Dashboard
-![Admin Dashboard](./screenshots/admin-dashboard.png)
+<img width="1286" height="917" alt="image" src="https://github.com/user-attachments/assets/663c6f1d-acd5-4a2a-9d43-5d81403dcdee" />
+
 
 ---
 
