@@ -2,8 +2,6 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.openapi.utils import get_openapi
 
-# from config import settings
-# from fastapi import APIRouter
 from app.routes import auth_routes, admin_routes, product_routes
 from app.middlewares.cors import setup_cors
 from app.middlewares.compression import setup_compression
@@ -65,8 +63,6 @@ def custom_openapi():
         description="API REST for ecommerce system",
         routes=app.routes,
     )
-
-    # Configurar seguridad JWT para endpoints admin
 
     if "components" not in openapi_schema:
         openapi_schema["components"] = {}

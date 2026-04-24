@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
-import { SearchService } from '../../Core/Services/search.service';
+import { SearchService } from '../../Core/Services/SearchService';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-header',
@@ -24,8 +25,8 @@ export class HeaderComponent {
 
   goToAdmin() {
 
-    window.location.href = 'http://localhost:4201/Auth';
-    
+    window.location.href = `${environment.adminUrl}/Auth`;
+
   }
 
 }

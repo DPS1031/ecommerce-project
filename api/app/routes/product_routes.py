@@ -5,7 +5,7 @@ from typing import List, Optional, Literal
 from app.schemas.product import ProductResponse, ProductCreate, ProductUpdate
 from app.controllers import product_controller
 from app.database.session import get_db
-from app.security.jwt_hadler import get_current_admin
+from app.security.jwt_handler import get_current_admin
 
 
 router = APIRouter(

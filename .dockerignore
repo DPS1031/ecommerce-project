@@ -1,32 +1,25 @@
-# Entornos virtuales (EL MÁS IMPORTANTE)
 venv/
 .venv/
 env/
 
-# Python cache
 **/__pycache__/
 *.pyc
 *.pyo
 *.pyd
 
-# Git
 .git
 .gitignore
 
-# IDEs y Editores
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# Docker (No necesitamos el Dockerfile dentro de la imagen)
 Dockerfile
 docker-compose.yml
 .dockerignore
 
-# Archivos de entorno (Usa las variables del docker-compose mejor)
 .env
 
-# Archivos temporales de sistema
 .DS_Store
 Thumbs.db

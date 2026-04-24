@@ -3,9 +3,12 @@
 -- Autor: [David]
 -- Fecha: [10/02/26]
 
-INSERT INTO products (name, description, price, stock, image_url, user_id) VALUES
-    ('Laptop HP Pavilion', 'Laptop 15.6" Intel Core i5, 8GB RAM, 256GB SSD', 799.99, 50, '/images/laptop-hp.jpg', 1),
-    ('Mouse Logitech MX', 'Mouse inalámbrico ergonómico', 79.99, 100, '/images/mouse-logitech.jpg', 1),
-    ('Teclado Mecánico RGB', 'Teclado gaming con switches Cherry MX', 129.99, 75, '/images/keyboard-rgb.jpg', 1),
-    ('Monitor Samsung 27"', 'Monitor IPS 4K 60Hz', 349.99, 30, '/images/monitor-samsung.jpg', 1),
-    ('Webcam Logitech C920', 'Webcam Full HD 1080p', 69.99, 80, '/images/webcam-logitech.jpg', 1);
+INSERT INTO products (name, description, price, stock, category, image_url, user_id) VALUES
+    ('Auriculares Inalámbricos Premium', 'Auriculares Inalámbricos Premium', 299.99, 100, 'Audio', 'https://images.unsplash.com/photo-1749545849681-37e7b302fdb6?crop=entropy&;cs=tinysrgb&;fit=max&;fm=jpg&;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBoZWFkcGhvbmVzJTIwYmxhY2slMjBiYWNrZ3JvdW5kfGVufDF8fHx8MTc2OTkwNjYwNXww&;ixlib=rb-4.1.0&;q=80&;w=1080', 1),
+    ('Laptop Ultradelgada 15" Intel Core i7', 'Laptop 15.6" Intel Core i5, 8GB RAM, 256GB SSD', 1299.99, 50, 'Computers', 'https://images.unsplash.com/flagged/photo-1576697010739-6373b63f3204?crop=entropy&;cs=tinysrgb&;fit=max&;fm=jpg&;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsYXB0b3AlMjBjb21wdXRlciUyMGRlc2t8ZW58MXx8fHwxNzY5ODE3MDM3fDA&;ixlib=rb-4.1.0&;q=80&;w=1080', 1),
+    ('Smartwatch Deportivo GPS', 'Smartwatch Deportivo GPS', 399.99, 75, 'Electrónics', 'https://images.unsplash.com/photo-1716234479503-c460b87bdf98?crop=entropy&;cs=tinysrgb&;fit=max&;fm=jpg&;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWFydCUyMHdhdGNoJTIwd2VhcmFibGV8ZW58MXx8fHwxNzY5ODA4MTQxfDA&;ixlib=rb-4.1.0&;q=80&;w=1080', 1),
+    ('Cámara Profesional 4K con Lentes', 'Cámara Profesional 4K con Lentes', 2499.99, 30, 'Cameras', 'https://images.unsplash.com/photo-1764557359097-f15dd0c0a17b?crop=entropy&;cs=tinysrgb&;fit=max&;fm=jpg&;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYW1lcmElMjBwaG90b2dyYXBoeSUyMGVxdWlwbWVudHxlbnwxfHx8fDE3Njk4MjA4ODl8MA&;ixlib=rb-4.1.0&;q=80&;w=1080', 1),
+    ('Teclado Mecánico RGB Gaming', 'Teclado Mecánico RGB Gaming', 159.99, 80, 'Accessories', 'https://images.unsplash.com/photo-1656711081969-9d16ebc2d210?crop=entropy&;cs=tinysrgb&;fit=max&;fm=jpg&;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxnYW1pbmclMjBrZXlib2FyZCUyMG1lY2hhbmljYWx8ZW58MXx8fHwxNzY5ODY5NzIxfDA&;ixlib=rb-4.1.0&;q=80&;w=1080', 1),
+    ('Smartphone 5G 256GB', 'Smartphone 5G 256GB', 899.99, 80, 'Electrónics', 'https://images.unsplash.com/photo-1741061963569-9d0ef54d10d2?crop=entropy&;cs=tinysrgb&;fit=max&;fm=jpg&;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWFydHBob25lJTIwbW9iaWxlJTIwcGhvbmV8ZW58MXx8fHwxNzY5ODk1Mjk2fDA&;ixlib=rb-4.1.0&;q=80&;w=1080', 1),
+    ('Altavoz Bluetooth Portátil', 'Altavoz Bluetooth Portátil', 79.99, 80, 'Audio', 'https://images.unsplash.com/photo-1547052178-7f2c5a20c332?crop=entropy&;cs=tinysrgb&;fit=max&;fm=jpg&;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3aXJlbGVzcyUyMHNwZWFrZXIlMjBibHVldG9vdGh8ZW58MXx8fHwxNzY5ODA2MTMwfDA&;ixlib=rb-4.1.0&;q=80&;w=1080', 1),
+    ('Tablet WiFi 11 128GB', 'Tablet WiFi 11 128GB', 549.99, 80, 'Electrónics', 'https://images.unsplash.com/photo-1561154464-82e9adf32764?crop=entropy&;cs=tinysrgb&;fit=max&;fm=jpg&;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0YWJsZXQlMjBkZXZpY2UlMjBpcGFkfGVufDF8fHx8MTc2OTg0OTEzMHww&;ixlib=rb-4.1.0&;q=80&;w=1080', 1);

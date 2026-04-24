@@ -2,7 +2,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="flex flex-col sm:flex-row gap-4 mb-6">
       <div class="flex-1 relative">
-        <input type="text" placeholder="Search products..."
+        <input (input)="onSearch($event)" type="text" placeholder="Search products..."
           class="peer w-full pl-10 pr-4 py-2 border-gray-300 rounded-lg border focus:outline-none focus:ring-3 focus:ring-blue-500 focus:border-transparent transition-all duration-250">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -17,62 +17,63 @@
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
           <path d="M5 12h14"></path>
           <path d="M12 5v14"></path>
-        </svg>Nuevo Producto</button>
+        </svg>New Product</button>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
       <div
         class="bg-white p-6 cursor-pointer rounded-lg shadow-sm hover:shadow-lg hover:scale-102 transition-all duration-300">
-        <p class="text-sm text-gray-600 mb-1">Total Productos</p>
-        <p class="text-3xl text-gray-900">8</p>
+        <p class="text-sm text-gray-600 mb-1">Total Products</p>
+        <p class="text-3xl text-gray-900">{{ totalProducts() }}</p>
       </div>
       <div
         class="bg-white p-6 cursor-pointer rounded-lg shadow-sm hover:shadow-lg hover:scale-102 transition-all duration-300">
-        <p class="text-sm text-gray-600 mb-1">Valor Inventario</p>
-        <p class="text-3xl text-gray-900">$6189.92</p>
+        <p class="text-sm text-gray-600 mb-1">Inventory value</p>
+        <p class="text-3xl text-gray-900">{{ inventoryValue() | currency }}</p>
       </div>
       <div
         class="bg-white p-6 cursor-pointer rounded-lg shadow-sm hover:shadow-lg hover:scale-102 transition-all duration-300">
-        <p class="text-sm text-gray-600 mb-1">Categorías</p>
-        <p class="text-3xl text-gray-900">5</p>
+        <p class="text-sm text-gray-600 mb-1">Categories</p>
+        <p class="text-3xl text-gray-900">{{ totalCategories() }}</p>
       </div>
     </div>
     <div class="bg-white rounded-lg shadow-sm overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full">
+        <table class="w-full overflow-hidden">
           <thead class="bg-gray-50 border-b border-gray-200">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Producto</th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categoría</th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Precio</th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rating</th>
-              <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+              <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
           <tbody class="bg-white divide-y divide-gray-200">
-            <tr class="hover:bg-gray-50 transition-colors">
+            @for (product of products(); track product.id){
+            <tr [ngClass]="{ 'opacity-60 grayscale': !product.is_active }"
+              class="hover:bg-gray-50 hover:scale-102 cursor-pointer rounded-lg transition-all duration-250">
               <td class="px-6 py-4">
                 <div class="flex items-center gap-3">
-                  <img
-                    src="https://images.unsplash.com/photo-1749545849681-37e7b302fdb6?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBoZWFkcGhvbmVzJTIwYmxhY2slMjBiYWNrZ3JvdW5kfGVufDF8fHx8MTc2OTkwNjYwNXww&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
-                    alt="Auriculares Inalámbricos Premium"
+                  <img [src]="product.image_url" alt="product.name"
                     class="w-12 h-12 hover:scale-105 cursor-pointer rounded-lg transition-all duration-250">
                   <span
-                    class="text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">Auriculares
-                    Inalámbricos Premium</span>
+                    class="text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
+                    {{product.name }}</span>
                 </div>
               </td>
-              <td class="px-6 py-4"><span
-                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Audio</span>
+              <td class="px-6 py-4 hover:scale-105 cursor-pointer rounded-lg transition-all duration-250"><span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                  {{ product.category }}</span>
               </td>
               <td
                 class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                $299.99</td>
+                {{ product.price | currency }}</td>
               <td
                 class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                4.8 ⭐</td>
+                {{ product.stock }} units</td>
               <td class="px-6 py-4 text-right">
                 <div class="flex items-center justify-end gap-2">
-                  <button router-link="Products/Update"
+                  <button [routerLink]="['Products/Update', product.id]"
                     class="p-2 text-blue-600 hover:bg-blue-50 hover:scale-110 rounded-lg cursor-pointer transition-all duration-250"
                     title="Editar">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -84,7 +85,7 @@
                       </path>
                     </svg>
                   </button>
-                  <button
+                  <button (click)="onDelete(product.id)"
                     class="p-2 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer hover:scale-110 transition-all duration-250"
                     title="Eliminar">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -100,346 +101,7 @@
                 </div>
               </td>
             </tr>
-            <tr class="hover:bg-gray-50 transition-colors">
-              <td class="px-6 py-4">
-                <div class="flex items-center gap-3">
-                  <img
-                    src="https://images.unsplash.com/flagged/photo-1576697010739-6373b63f3204?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsYXB0b3AlMjBjb21wdXRlciUyMGRlc2t8ZW58MXx8fHwxNzY5ODE3MDM3fDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
-                    alt="Laptop Ultradelgada 15&quot; Intel Core i7"
-                    class="w-12 h-12 hover:scale-105 cursor-pointer rounded-lg transition-all duration-250">
-                  <span
-                    class="text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">Laptop
-                    Ultradelgada 15" Intel Core i7</span>
-                </div>
-              </td>
-              <td class="px-6 py-4">
-                <span
-                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Computadoras</span>
-              </td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                $1299.99</td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                4.9 ⭐</td>
-              <td class="px-6 py-4 text-right">
-                <div class="flex items-center justify-end gap-2">
-                  <button router-link="Products/Update"
-                    class="p-2 text-blue-600 hover:bg-blue-50 hover:scale-110 rounded-lg cursor-pointer transition-all duration-250"
-                    title="Editar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                      <path
-                        d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z">
-                      </path>
-                    </svg>
-                  </button>
-                  <button
-                    class="p-2 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer hover:scale-110 transition-all duration-250"
-                    title="Eliminar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M3 6h18"></path>
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
-                      <line x1="10" x2="10" y1="11" y2="17"></line>
-                      <line x1="14" x2="14" y1="11" y2="17"></line>
-                    </svg>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition-colors">
-              <td class="px-6 py-4">
-                <div class="flex items-center gap-3">
-                  <img
-                    src="https://images.unsplash.com/photo-1716234479503-c460b87bdf98?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWFydCUyMHdhdGNoJTIwd2VhcmFibGV8ZW58MXx8fHwxNzY5ODA4MTQxfDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
-                    alt="Smartwatch Deportivo GPS"
-                    class="w-12 h-12 hover:scale-105 cursor-pointer rounded-lg transition-all duration-250">
-                  <span
-                    class="text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">Smartwatch
-                    Deportivo GPS</span>
-                </div>
-              </td>
-              <td class="px-6 py-4"><span
-                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Electrónica</span>
-              </td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                $399.99</td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                4.6 ⭐</td>
-              <td class="px-6 py-4 text-right">
-                <div class="flex items-center justify-end gap-2">
-                  <button router-link="Products/Update"
-                    class="p-2 text-blue-600 hover:bg-blue-50 hover:scale-110 rounded-lg cursor-pointer transition-all duration-250"
-                    title="Editar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                      <path
-                        d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z">
-                      </path>
-                    </svg>
-                  </button>
-                  <button
-                    class="p-2 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer hover:scale-110 transition-all duration-250"
-                    title="Eliminar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M3 6h18"></path>
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
-                      <line x1="10" x2="10" y1="11" y2="17"></line>
-                      <line x1="14" x2="14" y1="11" y2="17"></line>
-                    </svg>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition-colors">
-              <td class="px-6 py-4">
-                <div class="flex items-center gap-3">
-                  <img
-                    src="https://images.unsplash.com/photo-1764557359097-f15dd0c0a17b?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYW1lcmElMjBwaG90b2dyYXBoeSUyMGVxdWlwbWVudHxlbnwxfHx8fDE3Njk4MjA4ODl8MA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
-                    alt="Cámara Profesional 4K con Lentes"
-                    class="w-12 h-12 hover:scale-105 cursor-pointer rounded-lg transition-all duration-250">
-                  <span
-                    class="text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">Cámara
-                    Profesional 4K con Lentes</span>
-                </div>
-              </td>
-              <td class="px-6 py-4">
-                <span
-                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Cámaras</span>
-              </td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                $2499.99</td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                4.9 ⭐</td>
-              <td class="px-6 py-4 text-right">
-                <div class="flex items-center justify-end gap-2">
-                  <button router-link="Products/Update"
-                    class="p-2 text-blue-600 hover:bg-blue-50 hover:scale-110 rounded-lg cursor-pointer transition-all duration-250"
-                    title="Editar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                      <path
-                        d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z">
-                      </path>
-                    </svg>
-                  </button>
-                  <button
-                    class="p-2 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer hover:scale-110 transition-all duration-250"
-                    title="Eliminar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M3 6h18"></path>
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
-                      <line x1="10" x2="10" y1="11" y2="17"></line>
-                      <line x1="14" x2="14" y1="11" y2="17"></line>
-                    </svg>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition-colors">
-              <td class="px-6 py-4">
-                <div class="flex items-center gap-3">
-                  <img
-                    src="https://images.unsplash.com/photo-1656711081969-9d16ebc2d210?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxnYW1pbmclMjBrZXlib2FyZCUyMG1lY2hhbmljYWx8ZW58MXx8fHwxNzY5ODY5NzIxfDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
-                    alt="Teclado Mecánico RGB Gaming"
-                    class="w-12 h-12 hover:scale-105 cursor-pointer rounded-lg transition-all duration-250"><span
-                    class="text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">Teclado
-                    Mecánico RGB Gaming</span>
-                </div>
-              </td>
-              <td class="px-6 py-4"><span
-                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Accesorios</span>
-              </td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                $159.99</td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                4.7 ⭐</td>
-              <td class="px-6 py-4 text-right">
-                <div class="flex items-center justify-end gap-2">
-                  <button router-link="Products/Update"
-                    class="p-2 text-blue-600 hover:bg-blue-50 hover:scale-110 rounded-lg cursor-pointer transition-all duration-250"
-                    title="Editar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                      <path
-                        d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z">
-                      </path>
-                    </svg>
-                  </button>
-                  <button
-                    class="p-2 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer hover:scale-110 transition-all duration-250"
-                    title="Eliminar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M3 6h18"></path>
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
-                      <line x1="10" x2="10" y1="11" y2="17"></line>
-                      <line x1="14" x2="14" y1="11" y2="17"></line>
-                    </svg></button>
-                </div>
-              </td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition-colors">
-              <td class="px-6 py-4">
-                <div class="flex items-center gap-3">
-                  <img
-                    src="https://images.unsplash.com/photo-1741061963569-9d0ef54d10d2?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWFydHBob25lJTIwbW9iaWxlJTIwcGhvbmV8ZW58MXx8fHwxNzY5ODk1Mjk2fDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
-                    alt="Smartphone 5G 256GB"
-                    class="w-12 h-12 hover:scale-105 cursor-pointer rounded-lg transition-all duration-250"><span
-                    class="text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">Smartphone
-                    5G 256GB</span>
-                </div>
-              </td>
-              <td class="px-6 py-4"><span
-                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Electrónica</span>
-              </td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                $899.99</td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                4.8 ⭐</td>
-              <td class="px-6 py-4 text-right">
-                <div class="flex items-center justify-end gap-2">
-                  <button router-link="Products/Update"
-                    class="p-2 text-blue-600 hover:bg-blue-50 hover:scale-110 rounded-lg cursor-pointer transition-all duration-250"
-                    title="Editar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                      <path
-                        d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z">
-                      </path>
-                    </svg>
-                  </button>
-                  <button
-                    class="p-2 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer hover:scale-110 transition-all duration-250"
-                    title="Eliminar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M3 6h18"></path>
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
-                      <line x1="10" x2="10" y1="11" y2="17"></line>
-                      <line x1="14" x2="14" y1="11" y2="17"></line>
-                    </svg></button>
-                </div>
-              </td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition-colors">
-              <td class="px-6 py-4">
-                <div class="flex items-center gap-3"><img
-                    src="https://images.unsplash.com/photo-1547052178-7f2c5a20c332?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3aXJlbGVzcyUyMHNwZWFrZXIlMjBibHVldG9vdGh8ZW58MXx8fHwxNzY5ODA2MTMwfDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
-                    alt="Altavoz Bluetooth Portátil"
-                    class="w-12 h-12 hover:scale-105 cursor-pointer rounded-lg transition-all duration-250"><span
-                    class="text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">Altavoz
-                    Bluetooth Portátil</span></div>
-              </td>
-              <td class="px-6 py-4"><span
-                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Audio</span>
-              </td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                $79.99</td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                4.5 ⭐</td>
-              <td class="px-6 py-4 text-right">
-                <div class="flex items-center justify-end gap-2">
-                  <button router-link="Products/Update"
-                    class="p-2 text-blue-600 hover:bg-blue-50 hover:scale-110 rounded-lg cursor-pointer transition-all duration-250"
-                    title="Editar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                      <path
-                        d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z">
-                      </path>
-                    </svg></button><button
-                    class="p-2 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer hover:scale-110 transition-all duration-250"
-                    title="Eliminar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M3 6h18"></path>
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
-                      <line x1="10" x2="10" y1="11" y2="17"></line>
-                      <line x1="14" x2="14" y1="11" y2="17"></line>
-                    </svg></button>
-                </div>
-              </td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition-colors">
-              <td class="px-6 py-4">
-                <div class="flex items-center gap-3"><img
-                    src="https://images.unsplash.com/photo-1561154464-82e9adf32764?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0YWJsZXQlMjBkZXZpY2UlMjBpcGFkfGVufDF8fHx8MTc2OTg0OTEzMHww&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
-                    alt="Tablet 11&quot; WiFi 128GB"
-                    class="w-12 h-12 hover:scale-105 cursor-pointer rounded-lg transition-all duration-250"><span
-                    class="text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">Tablet
-                    11" WiFi 128GB</span></div>
-              </td>
-              <td class="px-6 py-4"><span
-                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Electrónica</span>
-              </td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                $549.99</td>
-              <td
-                class="px-6 py-4 text-sm cursor-pointer hover:scale-102 ease-in-out transition-all text-gray-900 duration-250">
-                4.7 ⭐</td>
-              <td class="px-6 py-4 text-right">
-                <div class="flex items-center justify-end gap-2">
-                  <button routerLink="Products/Update"
-                    class="p-2 text-blue-600 hover:bg-blue-50 hover:scale-110 rounded-lg cursor-pointer transition-all duration-250"
-                    title="Editar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                      <path
-                        d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z">
-                      </path>
-                    </svg>
-                  </button>
-                  <button
-                    class="p-2 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer hover:scale-110 transition-all duration-250"
-                    title="Eliminar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                      class="w-4 h-4">
-                      <path d="M3 6h18"></path>
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
-                      <line x1="10" x2="10" y1="11" y2="17"></line>
-                      <line x1="14" x2="14" y1="11" y2="17"></line>
-                    </svg>
-                  </button>
-                </div>
-              </td>
-            </tr>
+            }
           </tbody>
         </table>
       </div>

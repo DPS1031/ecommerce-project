@@ -4,12 +4,12 @@
 -- Fecha: [04/02/26]
 -- Creacion tabla de productos
 CREATE TABLE IF NOT EXISTS products (
-
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     description TEXT NOT NULL,
     price DECIMAL(10, 2) NOT NULL,
     stock INTEGER NOT NULL DEFAULT 0,
+    category VARCHAR(255) NOT NULL,
     image_url VARCHAR(500),
     is_active BOOLEAN DEFAULT true,
     user_id INTEGER NOT NULL,
@@ -18,7 +18,6 @@ CREATE TABLE IF NOT EXISTS products (
     CONSTRAINT fk_products_users FOREIGN KEY (user_id) REFERENCES users(id),
     CONSTRAINT chk_products_price CHECK (price >= 0),
     CONSTRAINT chk_products_stock CHECK (stock >= 0)
-    
 );
 -- Creacion de trigger para la funcion updated_at (Activacion cada que se realiza un cambio dentro de la bd)
 CREATE TRIGGER update_products_updated_at BEFORE

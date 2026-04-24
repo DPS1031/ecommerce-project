@@ -6,9 +6,9 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-auth',
   standalone: true,
-  imports: [FormsModule], // Necesario para usar ngModel en tu formulario
-  templateUrl: './AuthComponent.html', // Aquí apuntas a tu HTML de diseño
-  styleUrl: './AuthComponent.css'    // Aquí a tu CSS de diseño
+  imports: [FormsModule],
+  templateUrl: './AuthComponent.html',
+  styleUrl: './AuthComponent.css'   
 })
 export class AuthComponent {
   private authService = inject(AuthService);
@@ -20,7 +20,7 @@ export class AuthComponent {
   onSubmit() {
     this.authService.login(this.loginData).subscribe({
       next: () => {
-        this.router.navigate(['/admin/dashboard']);
+        this.router.navigate(['/']);
       },
       error: (err) => {
         this.errorMessage.set('Error: Verifica tus credenciales');

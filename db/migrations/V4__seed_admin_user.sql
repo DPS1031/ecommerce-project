@@ -9,7 +9,7 @@ INSERT INTO users (email, name, hashed_password, role)
 VALUES (
         'admin@ecommerce.com',
         'Administrador',
-        '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/X4.VTtYWWWWWWWWWW', -- admin123
+        '$2a$08$TVv4ARo34q6v3DyRnDNFres.AiWH7pvkY/mvSuWElnsfztFhYrGXK', -- admin123
         'admin'
     );
 

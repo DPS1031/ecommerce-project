@@ -4,7 +4,7 @@ import { HomeComponent } from "../Layout/Home/HomeComponent";
 
 export const routes: Routes = [
   {
-    path: '', // Este grupo hereda el Header/Footer de LayoutComponent
+    path: '',
     component: LayoutComponent,
     children: [
       {
@@ -19,14 +19,14 @@ export const routes: Routes = [
     ]
   },
   {
-    path: 'Products/Create', // Grupo SIN el layout normal
+    path: 'Products/Create',
     loadComponent: () => import('../Features/Products/Admin/ProductFormCreate/ProductFormCreate')
       .then(m => m.ProductCreateComponent)
   },
   {
-    path: 'Products/Update', // Grupo SIN el layout normal
+    path: 'Products/Update/:id',
     loadComponent: () => import('../Features/Products/Admin/ProductFormUpdate/ProductFormUpdate')
-      .then(m => m.ProductCreateComponent)
+      .then(m => m.ProductUpdateComponent)
   },
   { path: '**', redirectTo: '' }
 ];

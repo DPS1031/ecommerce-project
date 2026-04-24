@@ -1,95 +1,324 @@
-# 🛒 Omni-Commerce: Full-Stack E-Commerce Solution
+# 🛒 Omni-Commerce: Full-Stack E-Commerce Platform
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
 [![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular)](https://angular.io/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker)](https://www.docker.com/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 
-A comprehensive, production-ready e-commerce platform featuring a robust **FastAPI** backend, a high-performance **Angular** frontend, and automated database migrations.
+A production-ready, full-stack e-commerce platform built from a **Figma prototype**, featuring a FastAPI backend with JWT authentication, two decoupled Angular applications, PostgreSQL with versioned migrations, and full Docker orchestration.
+
+> 👤 **Author:** [David Pedroza Sánchez](https://www.linkedin.com/in/david-pedroza-sanchez-9525b0346)
+
+---
+
+## 📸 Screenshots
+
+### 🛍️ Public Storefront — Product Catalog with Filters
+![Client Store](./screenshots/client.png)
+
+### 🔐 Admin Panel — Login
+![Admin Login](./screenshots/admin-login.png)
+
+### 📊 Admin Panel — Product Management Dashboard
+![Admin Dashboard](./screenshots/admin-dashboard.png)
+
+---
+
+## ✨ Features
+
+### 🛍️ Public Storefront (Client)
+- Product catalog fetched live from the database
+- Real-time search with debounce (300ms) to minimize API calls
+- Filter by category and price range (client-side computed signals)
+- Responsive grid layout with product cards
+- Lazy-loaded routes for optimized performance
+
+### 🔐 Admin Dashboard
+- Secure login with JWT stored in **HttpOnly cookies** (XSS-proof)
+- Full product CRUD — Create, Read, Update, soft-Delete
+- Reactivate deactivated products directly from the edit form
+- Inventory stats dashboard: total products, inventory value, category count (all computed dynamically from live data)
+- Product search with debounce hitting the backend database
+- Visual distinction for inactive products (grayscale + opacity)
+- Backend-powered search across the full product catalog
+
+### 🔧 Backend API
+- RESTful API with **MVC architecture** (Models, Schemas, Controllers, Routes)
+- Public endpoints — no authentication required for the storefront
+- Protected admin endpoints — JWT cookie validation on every request
+- Automatic Swagger UI (`/docs`) and ReDoc (`/redoc`) documentation
+- GZIP compression middleware
+- CORS configured for multi-origin frontend support
+- SQLAlchemy connection pooling (QueuePool)
+- Soft delete pattern — products are deactivated, not destroyed
+
+### 🗄️ Database
+- PostgreSQL with **Flyway versioned migrations** (V1–V5)
+- Trigger-based `updated_at` auto-updates on every table
+- Indexed columns for optimized queries (name, category, is_active, created_at)
+- Seeded admin user and sample products included
 
 ---
 
 ## 🚀 Tech Stack
 
-### Backend Ecosystem
-* **Core:** [FastAPI](https://fastapi.tiangolo.com/) (Python 3.12)
-* **Database & ORM:** PostgreSQL & [SQLAlchemy](https://www.sqlalchemy.org/)
-* **Security:** JWT Authentication with Secure HttpOnly Cookies
-* **Validation:** Pydantic V2
+| Layer | Technology | Version |
+|-------|-----------|---------|
+| Backend | FastAPI | 0.128.0 |
+| Language | Python | 3.12 |
+| ORM | SQLAlchemy | 2.0 |
+| Validation | Pydantic V2 | 2.x |
+| Authentication | PyJWT + HttpOnly Cookies | — |
+| Database | PostgreSQL | 18 |
+| Migrations | Flyway | 12.x |
+| Frontend | Angular Standalone | 18+ |
+| Styling | Tailwind CSS | 3.x |
+| Containerization | Docker & Docker Compose | — |
+| Web Server | Nginx (Alpine) | — |
 
-### Frontend & UI
-* **Framework:** [Angular](https://angular.io/) & [Tailwind CSS](https://tailwindcss.com/)
-* **Architecture:** Decoupled Client Interface and Admin Dashboard
+---
 
-### Infrastructure
-* **Containerization:** Docker & Docker Compose
-* **Migrations:** Flyway (Database versioning)
+## 🏗️ Architecture
+
+```
+┌─────────────────┐     ┌─────────────────┐
+│   UI Client     │     │   UI Admin      │
+│  Angular :4200  │     │  Angular :4201  │
+└────────┬────────┘     └────────┬────────┘
+         │                       │
+         │    ┌─────────────┐    │
+         └────►  FastAPI    ◄────┘
+              │   :8000     │
+              └──────┬──────┘
+                     │
+              ┌──────▼──────┐
+              │  PostgreSQL │
+              │    :5432    │
+              └──────▲──────┘
+                     │
+              ┌──────┴──────┐
+              │   Flyway    │
+              │ (migrations)│
+              └─────────────┘
+```
+
+### Security Model
+
+| Endpoint Type | Authentication | Used By |
+|--------------|----------------|---------|
+| `GET /api/v1/products/*` | None — Public | Storefront, Swagger |
+| `POST /api/v1/auth/login` | Credentials | Admin login form |
+| `/api/v1/admin/*` | JWT HttpOnly Cookie | Admin dashboard |
 
 ---
 
 ## 📂 Project Structure
 
 ```
-
-ECOMMERCE-PROJECT/
-├── api/            # FastAPI Source Code (Controllers, Models, Routes)
-├── db/             # Database config, Flyway scripts & SQL Migrations
-├── ui/             # Frontend applications
-│   ├── admin/      # Admin Management Portal
-│   └── client/     # Public Storefront
-└── static/         # Local asset storage (Products, Uploads)
-
+omni-commerce/
+├── api/                    # FastAPI backend
+│   ├── app/
+│   │   ├── controllers/    # Business logic
+│   │   ├── models/         # SQLAlchemy ORM models
+│   │   ├── routes/         # Endpoint definitions
+│   │   ├── schemas/        # Pydantic request/response schemas
+│   │   ├── security/       # JWT handler & password hashing
+│   │   ├── middlewares/    # CORS & compression
+│   │   ├── database/       # Connection pool & session
+│   │   ├── config.py       # Environment settings
+│   │   └── main.py         # App entry point
+│   ├── Dockerfile
+│   └── requirements.txt
+│
+├── db/
+│   ├── migrations/         # Flyway SQL migrations (V1–V5)
+│   └── Docker-compose.db.yml
+│
+├── ui/
+│   ├── admin/              # Angular admin dashboard (:4201)
+│   │   └── src/app/
+│   │       ├── Core/       # Services, Models, Interceptors
+│   │       ├── Features/   # ProductFormCreate, ProductFormUpdate
+│   │       └── Layout/     # Auth, Header, Home, Footer
+│   ├── client/             # Angular public storefront (:4200)
+│   │   └── src/app/
+│   │       ├── Core/       # Services, Models
+│   │       ├── Features/   # ProductList, ProductDetail
+│   │       └── Layout/     # Header, Home, Footer
+│   ├── Dockerfile          # Multi-stage build (Node → Nginx)
+│   └── nginx.conf
+│
+├── docker-compose.yml      # Full orchestration
+├── .env.example            # Environment variable template
+└── README.md
 ```
 
-🛠️ Local Setup & Installation
-📋 Prerequisites
-Docker & Docker Compose
+---
 
-Python 3.12+
+## 🛠️ Local Setup
 
-Node.js & npm
+### Prerequisites
 
-1️⃣ Clone & Environment
-Bash
-git clone <YOUR_REPO_URL>
-cd ECOMMERCE-PROJECT
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Docker Compose
+- [Node.js 20+](https://nodejs.org/) & npm (for local frontend dev)
+- [Python 3.12+](https://www.python.org/) (for local API dev)
 
-# Set up environment variables
-cp api/.env.example api/.env
-cp ui/client/.env.example ui/client/.env
-2️⃣ Database Initialization
-Spins up the PostgreSQL instance and runs Flyway migrations automatically.
+---
 
-Bash
+### ⚡ Quick Start — Full Docker (Recommended)
+
+This spins up the entire stack with a single command.
+
+**1. Clone the repository**
+```bash
+git clone https://github.com/your-username/omni-commerce.git
+cd omni-commerce
+```
+
+**2. Configure environment variables**
+```bash
+cp .env.example .env
+# Edit .env with your values (defaults work for local development)
+```
+
+**3. Launch everything**
+```bash
+docker-compose up --build
+```
+
+Docker Compose will start services in the correct order:
+1. **PostgreSQL** — waits until healthy
+2. **Flyway** — runs all migrations automatically
+3. **FastAPI** — starts after migrations complete
+4. **Angular Client & Admin** — built and served via Nginx
+
+| Service | URL |
+|---------|-----|
+| 🛍️ Storefront | http://localhost:4200 |
+| 🔐 Admin Panel | http://localhost:4201 |
+| 📡 API Docs (Swagger) | http://localhost:8000/docs |
+| 📘 API Docs (ReDoc) | http://localhost:8000/redoc |
+
+---
+
+### 🔧 Local Development (Without Docker)
+
+#### Database only
+```bash
 cd db
-docker-compose -f docker-compose.db.yml up -d
-3️⃣ Backend Launch
-Bash
+docker-compose -f Docker-compose.db.yml up -d
+docker-compose -f Docker-compose.db.yml --profile migrate up flyway
+```
+
+#### Backend
+```bash
 cd api
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+source venv/bin/activate        # Windows: venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-# Start Development Server
+cp .env.example .env            # Edit DATABASE_URL to use localhost:5432
 uvicorn app.main:app --reload
-📡 Interactive API Docs: http://localhost:8000/docs
+```
 
-4️⃣ Frontend Launch
-Bash
+#### Frontend — Admin
+```bash
+cd ui/admin
+npm install
+npm start                       # Runs on http://localhost:4201
+```
+
+#### Frontend — Client
+```bash
 cd ui/client
 npm install
-npm start
-🔐 Security & Access Control
-The system implements a role-based access control (RBAC) mechanism:
+npm start                       # Runs on http://localhost:4200
+```
 
-Roles: Admin, SuperAdmin, and User
+---
 
-Mechanism: Admin routes are strictly protected via auth_token JWT cookies
+## 🔑 Default Credentials
 
-# 📝 Development Notes
-Product Media: Images are stored locally in api/static/uploads/products/.
+| Field | Value |
+|-------|-------|
+| Email | `admin@ecommerce.com` |
+| Password | `admin123` |
+| Role | `admin` |
 
+> ⚠️ Change these credentials before deploying to any public environment.
 
-Developed with a focus on scalability and high-fidelity performance.
+---
 
+## 🔐 Security Highlights
 
+- **HttpOnly JWT Cookies** — tokens are inaccessible to JavaScript, protecting against XSS attacks
+- **bcrypt password hashing** — industry-standard one-way hashing via passlib
+- **Role-based access control** — `admin` and `superadmin` roles enforced at the API level
+- **CORS** — restricted to known frontend origins
+- **Soft delete** — products are deactivated, never permanently destroyed, preserving data integrity
+- **Environment variables** — all secrets loaded from `.env`, never hardcoded
+
+---
+
+## 📡 API Reference
+
+### Public Endpoints (No authentication)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/v1/products` | List all active products |
+| `GET` | `/api/v1/products/{id}` | Get a single product |
+| `GET` | `/docs` | Swagger UI |
+| `GET` | `/redoc` | ReDoc |
+
+### Auth Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/v1/auth/login` | Admin login — sets JWT cookie |
+| `POST` | `/api/v1/auth/logout` | Clears JWT cookie |
+| `GET` | `/api/v1/auth/me` | Get current authenticated user |
+
+### Admin Endpoints (JWT Cookie required)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/v1/admin/products` | List all products (including inactive) |
+| `GET` | `/api/v1/admin/products/{id}` | Get product by ID |
+| `POST` | `/api/v1/admin/products` | Create new product |
+| `PUT` | `/api/v1/admin/products/{id}` | Update product |
+| `DELETE` | `/api/v1/admin/products/{id}` | Deactivate product (soft delete) |
+| `POST` | `/api/v1/admin/products/{id}/image` | Upload product image |
+
+---
+
+## 🗄️ Database Migrations (Flyway)
+
+| Version | Description |
+|---------|-------------|
+| V1 | Create `users` table with role constraints and `updated_at` trigger |
+| V2 | Create `products` table with price/stock constraints and `updated_at` trigger |
+| V3 | Add indexes on `name`, `category`, `is_active`, `created_at` |
+| V4 | Seed default admin user |
+| V5 | Seed sample product catalog |
+
+> ⚠️ Flyway migrations are **immutable** once applied. To add new schema changes, always create a new migration file (V6, V7, etc.).
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues and feature requests are welcome. Feel free to open a [GitHub Issue](../../issues) or submit a pull request.
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+<p align="center">
+  Built with ❤️ by <a href="https://www.linkedin.com/in/david-pedroza-sanchez-9525b0346">David Pedroza Sánchez</a>
+</p>

@@ -3,7 +3,7 @@ from fastapi import APIRouter, HTTPException, status, Response, Depends
 from sqlalchemy.orm import Session
 from app.schemas.auth import LoginRequest, LoginResponse
 from app.schemas.user import UserResponse, UserCreate
-from app.security.jwt_hadler import JWTHandler, get_current_admin
+from app.security.jwt_handler import JWTHandler, get_current_admin
 from app.security.password import PasswordHandler
 from app.database.session import get_db
 from app.models.user import User

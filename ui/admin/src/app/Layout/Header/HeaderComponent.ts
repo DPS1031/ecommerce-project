@@ -40,7 +40,7 @@ export class HeaderComponent {
 
   navigateToProducts() {
     this.Menus.Product = false;
-    this.router.navigate(['/products']); // Luego navegamos
+    this.router.navigate(['/products']);
   }
 
   @HostListener('document:click', ['$event'])

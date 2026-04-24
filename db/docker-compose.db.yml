@@ -23,9 +23,7 @@ services:
         condition: service_healthy
     volumes:
       - ./migrations:/flyway/sql
-    command: -url=jdbc:postgresql://postgres:5432/ecommerce -user=postgres -password=postgres migrate 
-    profiles:
-      - migrate
+    command: -url=jdbc:postgresql://postgres:5432/ecommerce -user=postgres -password=postgres migrate
 
 volumes:
   postgres_data:

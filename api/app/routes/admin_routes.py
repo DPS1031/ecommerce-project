@@ -1,11 +1,10 @@
-# routes/admin_routes.py
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
 from sqlalchemy.orm import Session
 from decimal import Decimal
 from typing import List, Optional, Literal
 from app.schemas.product import ProductCreate, ProductUpdate, ProductResponse
 from app.controllers import product_controller
-from app.security.jwt_hadler import get_current_admin
+from app.security.jwt_handler import get_current_admin
 from app.database.session import get_db
 from fastapi.security import APIKeyCookie
 
@@ -171,18 +170,20 @@ async def get_product_admin(
         404: {"description": "Product not found"},
     },
 )
+
 async def update_product(
     product_id: int,
     product: ProductUpdate,
     db: Session = Depends(get_db),
     current_admin: dict = Depends(get_current_admin),
 ):
-    if not update_product:
+
+    existing_product = product_controller.get_one(db, product_id, include_inactive=True)
+    if not existing_product:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Producto no encontrado incluso en archivos inactivos",
         )
-
     return product_controller.update(db, product_id, product)
 
 

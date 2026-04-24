@@ -6,7 +6,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const cookieService = inject(CookieService);
   const token = cookieService.get('auth_token');
 
-  // Si tenemos un token, clonamos la petición y le añadimos el Header de Authorization
+  
   if (token) {
     const authReq = req.clone({
       setHeaders: {

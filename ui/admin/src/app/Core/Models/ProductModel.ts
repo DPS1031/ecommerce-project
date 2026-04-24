@@ -4,9 +4,13 @@ export interface Product {
   description: string;
   price: number;
   stock: number;
-  category_id: number;
+  category: string;
   image_url?: string;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+
 }
 
-export interface CreateProductDto extends Omit<Product, 'id'> {}
-// Dto significa "Data Transfer Object", es lo que envías al crear.
+export interface CreateProductDto extends Omit<Product, 'id' | 'is_active' | 'created_at' | 'updated_at'> {}
+
